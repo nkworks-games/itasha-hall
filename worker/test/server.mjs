@@ -1,7 +1,7 @@
 // 手元の通し試験用：本番と同じ形（ゲームのページ・受付係・置き場）を1つのサーバーで出す
 // node worker/test/server.mjs（PORT＝番号、HALL_OUT＝書き出し先、GAME_HTML＝ゲームのページのファイル）
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { makeEnv } from './env.mjs'; import W from '../src/index.js';
-const PORT = process.env.PORT || 8791, SITE = process.env.HALL_OUT || '/tmp/hall/site', GAME = process.env.GAME_HTML || '../itasha-maker/index.html', { env, db } = makeEnv(), TY = { html: 'text/html; charset=utf-8', json: 'application/json', jpg: 'image/jpeg' };
+const PORT = process.env.PORT || 8791, SITE = process.env.HALL_OUT || '/tmp/hall/site', GAME = process.env.GAME_HTML || '../itasha-maker/index.html', { env, db } = makeEnv(), TY = { html: 'text/html; charset=utf-8', json: 'application/json', jpg: 'image/jpeg', webp: 'image/webp' };
 let skew = 0; const now0 = Date.now.bind(Date); Date.now = () => now0() + skew; const log = [];
 http.createServer(async (q, s) => {
   const u = new URL(q.url, 'http://127.0.0.1:' + PORT), send = (st, ty, b, h = {}) => { s.writeHead(st, { 'content-type': ty, date: new Date(Date.now()).toUTCString(), ...h }); s.end(b); };
