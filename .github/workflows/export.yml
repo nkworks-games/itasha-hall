@@ -23,7 +23,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       # 「まだない」と「通信の失敗」を分けて調べる（通信の失敗を「まだない」とまちがえると、しまってある車を空で上書きしてしまう）
       - name: 車をしまってある data ブランチを開く（はじめての時は作る）
         run: |
@@ -37,7 +37,7 @@ jobs:
           fi
         env:
           GH: ${{ github.token }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
@@ -46,22 +46,22 @@ jobs:
       - id: ex
         run: node scripts/export.mjs
       - if: steps.ex.outputs.skip != 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
       # 置いた直後は、GitHub の側でまだファイルが見つからず失敗することがある。少し待って、2回までやり直す（ランキングと同じ）
       - if: steps.ex.outputs.skip != 'true'
         id: deploy
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - if: steps.deploy.outcome == 'failure'
         run: sleep 8
       - if: steps.deploy.outcome == 'failure'
         id: deploy2
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - if: steps.deploy2.outcome == 'failure'
         run: sleep 25
       - if: steps.deploy2.outcome == 'failure'
         id: deploy3
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
