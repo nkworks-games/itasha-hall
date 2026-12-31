@@ -1,0 +1,25 @@
+# N.K. Works 痛車会場の受付係。設定の控え（本番への反映は Cloudflare の API から行っている）
+name = "nkw-itasha"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "nkworks-games.com/api/itasha/*"
+zone_name = "nkworks-games.com"
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nkw-itasha"
+database_id = "b57b0fb6-b762-407f-8819-028caf9f13bc"
+
+[vars]
+GH_REPO = "nkworks-games/itasha-hall"
+
+# 秘密の入れ物（Cloudflare の画面で本人が入れる。ここには書かない）
+#   GH_TOKEN  … GitHub のトークン。itasha-hall リポジトリ1つだけに効く物。なければ、10分ごとの予備だけで動く
+#   ADMIN_KEY … 管理ページ（nkworks-games.com/api/itasha/admin）の合言葉。なければ、管理ページは使えない
